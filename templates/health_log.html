@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Health Log – HealthBot AI{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0"><i class="fas fa-notes-medical text-primary me-2"></i>Health Log</h2>
+</div>
+
+<div class="row g-4">
+  <!-- Log Form -->
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white fw-bold">
+        <i class="fas fa-plus-circle me-2"></i>Log Today's Health
+      </div>
+      <div class="card-body">
+        {% if today_log %}
+        <div class="alert alert-success py-2 small"><i class="fas fa-check-circle me-1"></i>You've logged today. Submit again to update.</div>
+        {% endif %}
+        <form method="POST" action="{{ url_for('add_health_log') }}">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Blood Pressure</label>
+            <input type="text" name="blood_pressure" class="form-control"
+              placeholder="e.g. 120/80" value="{{ today_log.blood_pressure if today_log else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Blood Sugar (mg/dL)</label>
+            <input type="number" step="0.1" name="blood_sugar" class="form-control"
+              placeholder="e.g. 95" value="{{ today_log.blood_sugar if today_log else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Weight (kg)</label>
+            <input type="number" step="0.1" name="weight" class="form-control"
+              placeholder="e.g. 70.5" value="{{ today_log.weight if today_log else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Sleep Hours</label>
+            <input type="number" step="0.5" name="sleep_hours" class="form-control"
+              placeholder="e.g. 7.5" value="{{ today_log.sleep_hours if today_log else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Exercise (minutes)</label>
+            <input type="number" name="exercise_minutes" class="form-control"
+              placeholder="e.g. 30" value="{{ today_log.exercise_minutes if today_log else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Notes</label>
+            <textarea name="notes" class="form-control" rows="3"
+              placeholder="How are you feeling today?">{{ today_log.notes if today_log else '' }}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 fw-bold">
+            <i class="fas fa-save me-2"></i>Save Today's Log
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- AI Health Tip -->
+    <div class="card shadow-sm mt-3 border-success">
+      <div class="card-body">
+        <h6 class="fw-bold text-success"><i class="fas fa-lightbulb me-2"></i>Health Insight</h6>
+        {% if today_log %}
+          {% if today_log.blood_sugar and today_log.blood_sugar > 140 %}
+            <p class="small text-danger mb-0"><i class="fas fa-exclamation-triangle me-1"></i>Your blood sugar is above normal (>140 mg/dL). Consider consulting your doctor.</p>
+          {% elif today_log.sleep_hours and today_log.sleep_hours < 6 %}
+            <p class="small text-warning mb-0"><i class="fas fa-moon me-1"></i>You slept less than 6 hours. Try to get 7–9 hours for better health.</p>
+          {% elif today_log.exercise_minutes and today_log.exercise_minutes >= 30 %}
+            <p class="small text-success mb-0"><i class="fas fa-thumbs-up me-1"></i>Great job! You exercised for {{ today_log.exercise_minutes }} minutes today.</p>
+          {% else %}
+            <p class="small text-muted mb-0">Keep logging daily to receive personalized AI insights!</p>
+          {% endif %}
+        {% else %}
+          <p class="small text-muted mb-0">Log your health data to receive personalized insights from the AI.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- History Table -->
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header fw-bold">
+        <i class="fas fa-history me-2 text-primary"></i>Health History (Last 30 Days)
+      </div>
+      <div class="card-body p-0">
+        {% if logs %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Blood Pressure</th>
+                <th>Sugar (mg/dL)</th>
+                <th>Weight (kg)</th>
+                <th>Sleep (hrs)</th>
+                <th>Exercise (min)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for log in logs %}
+              <tr>
+                <td class="fw-semibold">{{ log.log_date.strftime('%d %b %Y') }}</td>
+                <td>
+                  {% if log.blood_pressure %}
+                    <span class="badge bg-light text-dark border">{{ log.blood_pressure }}</span>
+                  {% else %}—{% endif %}
+                </td>
+                <td>
+                  {% if log.blood_sugar %}
+                    <span class="{% if log.blood_sugar > 140 %}text-danger fw-bold{% elif log.blood_sugar > 100 %}text-warning{% else %}text-success{% endif %}">
+                      {{ log.blood_sugar|int }}
+                    </span>
+                  {% else %}—{% endif %}
+                </td>
+                <td>{{ log.weight or '—' }}</td>
+                <td>
+                  {% if log.sleep_hours %}
+                    <span class="{% if log.sleep_hours < 6 %}text-danger{% elif log.sleep_hours >= 7 %}text-success{% else %}text-warning{% endif %}">
+                      {{ log.sleep_hours }}
+                    </span>
+                  {% else %}—{% endif %}
+                </td>
+                <td>
+                  {% if log.exercise_minutes %}
+                    <span class="{% if log.exercise_minutes >= 30 %}text-success{% else %}text-muted{% endif %}">
+                      {{ log.exercise_minutes }}
+                    </span>
+                  {% else %}—{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center text-muted py-5">
+          <i class="fas fa-chart-line fa-3x mb-3 opacity-50"></i>
+          <p>No health logs yet. Start logging today!</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

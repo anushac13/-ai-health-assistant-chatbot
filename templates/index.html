@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}AI Health Assistant – Home{% endblock %}
+{% block content %}
+
+<div class="hero-section text-center py-5">
+  <div class="hero-icon mb-4">
+    <i class="fas fa-heartbeat fa-4x text-success"></i>
+  </div>
+  <h1 class="display-4 fw-bold text-success">AI Health Assistant</h1>
+  <p class="lead text-muted mb-2">Your 24/7 personal health companion</p>
+  <p class="text-muted mb-4">Manage medications · Track health · Get AI-powered guidance</p>
+  <div class="d-flex justify-content-center gap-3 flex-wrap">
+    <a href="{{ url_for('register') }}" class="btn btn-success btn-lg px-5 shadow">
+      <i class="fas fa-user-plus me-2"></i>Get Started Free
+    </a>
+    <a href="{{ url_for('login') }}" class="btn btn-outline-success btn-lg px-5">
+      <i class="fas fa-sign-in-alt me-2"></i>Log In
+    </a>
+  </div>
+</div>
+
+<div class="row g-4 mt-2 mb-5">
+  <div class="col-md-3">
+    <div class="card feature-card h-100 text-center p-4 shadow-sm">
+      <i class="fas fa-robot fa-3x text-success mb-3"></i>
+      <h5 class="fw-bold">AI Chatbot</h5>
+      <p class="text-muted small">Get instant answers to your health questions, powered by OpenAI GPT.</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card feature-card h-100 text-center p-4 shadow-sm">
+      <i class="fas fa-pills fa-3x text-primary mb-3"></i>
+      <h5 class="fw-bold">Medication Tracker</h5>
+      <p class="text-muted small">Never miss a dose. Track your medications and mark them as taken each day.</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card feature-card h-100 text-center p-4 shadow-sm">
+      <i class="fas fa-chart-line fa-3x text-danger mb-3"></i>
+      <h5 class="fw-bold">Health Logging</h5>
+      <p class="text-muted small">Log blood pressure, sugar, weight, sleep, and exercise daily.</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card feature-card h-100 text-center p-4 shadow-sm">
+      <i class="fas fa-lightbulb fa-3x text-warning mb-3"></i>
+      <h5 class="fw-bold">AI Insights</h5>
+      <p class="text-muted small">The AI analyzes your profile and provides personalized health recommendations.</p>
+    </div>
+  </div>
+</div>
+
+<div class="text-center text-muted small mb-4">
+  <i class="fas fa-shield-alt me-1 text-success"></i>
+  Supporting <strong>UN SDG 3 – Good Health &amp; Well-being</strong>
+</div>
+
+{% endblock %}

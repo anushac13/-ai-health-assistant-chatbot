@@ -1,0 +1,136 @@
+/* ── Global ── */
+body {
+  background-color: #f4f7f6;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ── Hero Section ── */
+.hero-section {
+  padding: 4rem 1rem;
+  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+}
+.hero-icon {
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ── Feature Cards ── */
+.feature-card {
+  border: none;
+  border-radius: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important;
+}
+
+/* ── Stat Cards ── */
+.stat-card {
+  border: none;
+  border-radius: 1rem;
+  transition: transform 0.2s;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+/* ── Medication Cards ── */
+.med-card {
+  border-radius: 0.75rem;
+  transition: box-shadow 0.2s;
+}
+.med-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* ── Chat Bubbles ── */
+.bubble-user {
+  background: #1a6b3c;
+  color: white;
+  max-width: 75%;
+  border-bottom-right-radius: 0 !important;
+  font-size: 0.95rem;
+}
+.bubble-bot {
+  background: white;
+  color: #212529;
+  max-width: 75%;
+  border-bottom-left-radius: 0 !important;
+  border: 1px solid #e9ecef;
+  font-size: 0.95rem;
+}
+
+/* ── Chat Avatars ── */
+.avatar-bot, .avatar-user {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.avatar-bot {
+  background: #1a6b3c;
+  color: white;
+}
+.avatar-user {
+  background: #2e5f8a;
+  color: white;
+}
+
+/* ── Typing Dots ── */
+.typing-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 4px 0;
+}
+.typing-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #adb5bd;
+  animation: blink 1.4s infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Navbar ── */
+.navbar-brand { font-size: 1.2rem !important; }
+
+/* ── Cards General ── */
+.card {
+  border: none;
+  border-radius: 0.875rem;
+}
+.card-header {
+  border-radius: 0.875rem 0.875rem 0 0 !important;
+  font-size: 0.95rem;
+}
+
+/* ── Tables ── */
+.table th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ── Buttons ── */
+.btn { border-radius: 0.5rem; }
+.btn-success { background-color: #1a6b3c; border-color: #1a6b3c; }
+.btn-success:hover { background-color: #155c32; border-color: #155c32; }
+.btn-outline-success { color: #1a6b3c; border-color: #1a6b3c; }
+.btn-outline-success:hover { background-color: #1a6b3c; }
+
+/* ── Scrollbar for Chat ── */
+#chatBox::-webkit-scrollbar { width: 6px; }
+#chatBox::-webkit-scrollbar-track { background: #f1f1f1; }
+#chatBox::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }

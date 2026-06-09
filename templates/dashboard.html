@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – HealthBot AI{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="fw-bold mb-0">Hello, {{ user.name }} 👋</h2>
+    <p class="text-muted mb-0">Here's your health summary for today</p>
+  </div>
+  <a href="{{ url_for('chat') }}" class="btn btn-success shadow-sm">
+    <i class="fas fa-robot me-2"></i>Ask AI Assistant
+  </a>
+</div>
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card bg-success text-white shadow-sm">
+      <div class="card-body text-center py-4">
+        <i class="fas fa-pills fa-2x mb-2 opacity-75"></i>
+        <h3 class="fw-bold mb-0">{{ taken }}/{{ total }}</h3>
+        <p class="small mb-0 opacity-75">Medications Today</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card bg-primary text-white shadow-sm">
+      <div class="card-body text-center py-4">
+        <i class="fas fa-heartbeat fa-2x mb-2 opacity-75"></i>
+        <h3 class="fw-bold mb-0">{{ today_log.blood_pressure if today_log and today_log.blood_pressure else '—' }}</h3>
+        <p class="small mb-0 opacity-75">Blood Pressure</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card bg-warning text-white shadow-sm">
+      <div class="card-body text-center py-4">
+        <i class="fas fa-tint fa-2x mb-2 opacity-75"></i>
+        <h3 class="fw-bold mb-0">{{ today_log.blood_sugar|int if today_log and today_log.blood_sugar else '—' }}</h3>
+        <p class="small mb-0 opacity-75">Blood Sugar (mg/dL)</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card bg-info text-white shadow-sm">
+      <div class="card-body text-center py-4">
+        <i class="fas fa-moon fa-2x mb-2 opacity-75"></i>
+        <h3 class="fw-bold mb-0">{{ today_log.sleep_hours if today_log and today_log.sleep_hours else '—' }}</h3>
+        <p class="small mb-0 opacity-75">Sleep Hours</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Medications -->
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold"><i class="fas fa-pills text-success me-2"></i>Today's Medications</span>
+        <a href="{{ url_for('medications') }}" class="btn btn-sm btn-outline-success">Manage</a>
+      </div>
+      <div class="card-body">
+        {% if medications %}
+          {% for med in medications %}
+          <div class="d-flex align-items-center justify-content-between mb-2 p-2 rounded {% if med.taken_today %}bg-success bg-opacity-10{% else %}bg-light{% endif %}">
+            <div>
+              <span class="fw-semibold">{{ med.name }}</span>
+              <span class="text-muted small ms-2">{{ med.dosage }} · {{ med.time_of_day }}</span>
+            </div>
+            <span class="badge {% if med.taken_today %}bg-success{% else %}bg-secondary{% endif %}">
+              {% if med.taken_today %}<i class="fas fa-check me-1"></i>Taken{% else %}Pending{% endif %}
+            </span>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="text-center text-muted py-4">
+            <i class="fas fa-pills fa-2x mb-2 opacity-50"></i>
+            <p>No medications added yet.</p>
+            <a href="{{ url_for('medications') }}" class="btn btn-sm btn-success">Add Medication</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Health Logs -->
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold"><i class="fas fa-chart-line text-primary me-2"></i>Recent Health Logs</span>
+        <a href="{{ url_for('health_log') }}" class="btn btn-sm btn-outline-primary">Log Today</a>
+      </div>
+      <div class="card-body">
+        {% if recent_logs %}
+        <div class="table-responsive">
+          <table class="table table-sm table-hover">
+            <thead class="table-light">
+              <tr><th>Date</th><th>BP</th><th>Sugar</th><th>Sleep</th></tr>
+            </thead>
+            <tbody>
+              {% for log in recent_logs %}
+              <tr>
+                <td>{{ log.log_date.strftime('%b %d') }}</td>
+                <td>{{ log.blood_pressure or '—' }}</td>
+                <td>{{ log.blood_sugar|int if log.blood_sugar else '—' }}</td>
+                <td>{{ log.sleep_hours or '—' }}h</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <div class="text-center text-muted py-4">
+            <i class="fas fa-notes-medical fa-2x mb-2 opacity-50"></i>
+            <p>No health logs yet.</p>
+            <a href="{{ url_for('health_log') }}" class="btn btn-sm btn-primary">Log Health Data</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick AI Chat CTA -->
+<div class="card mt-4 bg-success text-white shadow-sm">
+  <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h5 class="fw-bold mb-1"><i class="fas fa-robot me-2"></i>Have a health question?</h5>
+      <p class="mb-0 opacity-75 small">Your AI assistant is available 24/7 to help with medications, symptoms, and health tips.</p>
+    </div>
+    <a href="{{ url_for('chat') }}" class="btn btn-light text-success fw-bold px-4">
+      Chat Now <i class="fas fa-arrow-right ms-2"></i>
+    </a>
+  </div>
+</div>
+
+{% endblock %}
